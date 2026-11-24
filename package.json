@@ -1,0 +1,30 @@
+{
+  "name": "sprintdeck_backend",
+  "version": "1.0.0",
+  "description": "REST API for SprintDeck built with Express, TypeScript, and MongoDB",
+  "homepage": "https://github.com/ThePuchadesProject/sprintdeck_backend#readme",
+  "bugs": {
+    "url": "https://github.com/ThePuchadesProject/sprintdeck_backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ThePuchadesProject/sprintdeck_backend.git"
+  },
+  "license": "MIT",
+  "author": "The Puchades Project",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon --exec tsx src/index.ts"
+  },
+  "dependencies": {
+    "colors": "^1.4.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

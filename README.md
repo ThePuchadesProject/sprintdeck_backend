@@ -1,0 +1,109 @@
+# SprintDeck — Backend API
+
+**Navigation / Navegación**
+- **English:** [What the project does](#what-the-project-does) · [Tech Stack](#tech-stack) · [Roadmap](#roadmap) · [Local Installation](#local-installation)
+- **Español:** [Qué hace el proyecto](#qué-hace-el-proyecto) · [Tecnologías](#tecnologías) · [Hoja de ruta](#hoja-de-ruta) · [Instalación local](#instalación-local)
+
+---
+
+## English
+
+### What the project does
+
+**SprintDeck** is a collaborative web app that helps teams organize projects, sprints, and daily tasks in a clear and simple way.
+
+This repository contains the **REST API (backend)** of the application. It handles the server logic, database records, user accounts, and team permissions used by the SprintDeck web client.
+
+### Tech Stack
+
+- **Node.js** & **Express 5** — Web server and REST routing
+- **TypeScript** — Static typing for safer development
+- **tsx** & **Nodemon** — Development server with automatic reload
+- **Colors** — Readable console messages during development
+
+### Roadmap
+
+- [x] Initial server setup with Express and TypeScript
+- [ ] Database connection with MongoDB and core models (projects and tasks)
+- [ ] Full CRUD endpoints and server-side data validation
+- [ ] User registration, email confirmation, password recovery, and JWT authentication
+- [ ] Team collaboration, user roles, task notes, and status history
+- [ ] User profile and account settings endpoints
+
+### Local Installation
+
+1. Clone this repository and move into the project folder:
+   ```bash
+   git clone https://github.com/ThePuchadesProject/sprintdeck_backend.git
+   cd sprintdeck_backend
+   ```
+
+2. Install the dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Create your local environment file from the template:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+   By default, the API runs at `http://localhost:4000`.
+
+---
+
+## Español
+
+### Qué hace el proyecto
+
+**SprintDeck** es una aplicación web colaborativa pensada para que los equipos organicen sus proyectos, sprints y tareas del día a día de forma clara y sencilla.
+
+Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarga de la lógica del servidor, la persistencia de datos, las cuentas de usuario y los permisos de equipo que consume el cliente web de SprintDeck.
+
+### Tecnologías
+
+- **Node.js** y **Express 5** — Servidor web y rutas de la API REST
+- **TypeScript** — Tipado estático durante el desarrollo
+- **tsx** y **Nodemon** — Recarga automática del servidor en desarrollo
+- **Colors** — Mensajes legibles en consola
+
+### Hoja de ruta
+
+- [x] Configuración inicial del servidor con Express y TypeScript
+- [ ] Conexión a base de datos MongoDB y modelos principales (proyectos y tareas)
+- [ ] Operaciones CRUD completas y validación de datos en el servidor
+- [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
+- [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
+- [ ] Endpoints de perfil de usuario y ajustes de cuenta
+
+### Instalación local
+
+1. Clona este repositorio y entra en la carpeta del proyecto:
+   ```bash
+   git clone https://github.com/ThePuchadesProject/sprintdeck_backend.git
+   cd sprintdeck_backend
+   ```
+
+2. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+
+3. Crea tu archivo local de variables de entorno a partir de la plantilla:
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Inicia el servidor en modo desarrollo:
+   ```bash
+   npm run dev
+   ```
+   Por defecto, la API estará disponible en `http://localhost:4000`.
+
+---
+
+Developed by [The Puchades Project](https://thepuchadesproject.com) · MIT License
