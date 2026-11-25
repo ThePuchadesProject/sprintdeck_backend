@@ -18,7 +18,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 
 - **Node.js** & **Express 5** — Web server and REST routing
 - **TypeScript** — Static typing for safer development
-- **MongoDB Atlas** & **Mongoose** — Cloud NoSQL database and ODM connection
+- **MongoDB Atlas** & **Mongoose** — Cloud NoSQL database and ODM data modeling
+- **Express Validator** — Request body and parameter validation middleware
 - **Dotenv** — Environment variable management
 - **tsx** & **Nodemon** — Development server with automatic reload
 - **Colors** — Readable console messages during development
@@ -27,8 +28,9 @@ This repository contains the **REST API (backend)** of the application. It handl
 
 - [x] Initial server setup with Express and TypeScript
 - [x] Database connection to MongoDB Atlas with Mongoose and environment variables
-- [ ] Core data models for projects and tasks
-- [ ] Full CRUD endpoints and server-side data validation
+- [x] Project model, input validation middleware, and endpoints to create and list projects
+- [ ] Complete Project CRUD (get by ID, update, and delete)
+- [ ] Task model and nested task endpoints
 - [ ] User registration, email confirmation, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
@@ -71,7 +73,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 
 - **Node.js** y **Express 5** — Servidor web y rutas de la API REST
 - **TypeScript** — Tipado estático durante el desarrollo
-- **MongoDB Atlas** y **Mongoose** — Base de datos NoSQL en la nube y conexión ODM
+- **MongoDB Atlas** y **Mongoose** — Base de datos NoSQL en la nube y modelado de datos ODM
+- **Express Validator** — Middleware de validación de datos de entrada
 - **Dotenv** — Gestión de variables de entorno
 - **tsx** y **Nodemon** — Recarga automática del servidor en desarrollo
 - **Colors** — Mensajes legibles en consola
@@ -80,8 +83,9 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 
 - [x] Configuración inicial del servidor con Express y TypeScript
 - [x] Conexión a MongoDB Atlas con Mongoose y variables de entorno
-- [ ] Modelos de datos principales para proyectos y tareas
-- [ ] Operaciones CRUD completas y validación de datos en el servidor
+- [x] Modelo de Proyecto, middleware de validación y endpoints para crear y listar proyectos
+- [ ] CRUD completo de Proyectos (obtener por ID, actualizar y eliminar)
+- [ ] Modelo de Tareas y rutas anidadas de tareas
 - [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
