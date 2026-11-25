@@ -18,13 +18,16 @@ This repository contains the **REST API (backend)** of the application. It handl
 
 - **Node.js** & **Express 5** — Web server and REST routing
 - **TypeScript** — Static typing for safer development
+- **MongoDB Atlas** & **Mongoose** — Cloud NoSQL database and ODM connection
+- **Dotenv** — Environment variable management
 - **tsx** & **Nodemon** — Development server with automatic reload
 - **Colors** — Readable console messages during development
 
 ### Roadmap
 
 - [x] Initial server setup with Express and TypeScript
-- [ ] Database connection with MongoDB and core models (projects and tasks)
+- [x] Database connection to MongoDB Atlas with Mongoose and environment variables
+- [ ] Core data models for projects and tasks
 - [ ] Full CRUD endpoints and server-side data validation
 - [ ] User registration, email confirmation, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
@@ -68,13 +71,16 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 
 - **Node.js** y **Express 5** — Servidor web y rutas de la API REST
 - **TypeScript** — Tipado estático durante el desarrollo
+- **MongoDB Atlas** y **Mongoose** — Base de datos NoSQL en la nube y conexión ODM
+- **Dotenv** — Gestión de variables de entorno
 - **tsx** y **Nodemon** — Recarga automática del servidor en desarrollo
 - **Colors** — Mensajes legibles en consola
 
 ### Hoja de ruta
 
 - [x] Configuración inicial del servidor con Express y TypeScript
-- [ ] Conexión a base de datos MongoDB y modelos principales (proyectos y tareas)
+- [x] Conexión a MongoDB Atlas con Mongoose y variables de entorno
+- [ ] Modelos de datos principales para proyectos y tareas
 - [ ] Operaciones CRUD completas y validación de datos en el servidor
 - [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
