@@ -3,6 +3,7 @@ import { body, param } from "express-validator";
 import { ProjectController } from "../controllers/ProjectController";
 import { handleInputErrors } from "../middleware/validation";
 import { TaskController } from "../controllers/TaskController";
+import { validateProjectExists } from "../middleware/project";
 
 const router = Router();
 
@@ -52,6 +53,20 @@ router.delete(
 );
 
 /** Routes for tasks */
-router.post("/:projectId/tasks", TaskController.createTask);
+router.post(
+  "/:projectId/tasks",
+  validateProjectExists,
+  body("name").trim().notEmpty().withMessage("The Task Name is Mandatory"),
+  body("description")
+    .notEmpty()
+    .withMessage("The task description is mandatory."),
+  handleInputErrors,
+  TaskController.createTask,
+);
 
+router.get(
+  "/:projectId/tasks",
+  validateProjectExists,
+  TaskController.getProjectTasks,
+);
 export default router;

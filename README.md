@@ -31,7 +31,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Project model, input validation middleware, and endpoints to create and list projects
 - [x] Complete Project CRUD (get by ID, update, and delete with MongoId validation)
 - [x] Task model with statuses, Project-Task relationship, and nested task creation endpoint
-- [ ] Complete Task CRUD, project existence middleware, and status updates
+- [x] Project existence middleware (`req.project`), `Promise.allSettled` save optimization, and endpoint to list project tasks
+- [ ] Complete Task CRUD (get by ID, update, delete) and task status updates
 - [ ] User registration, email confirmation, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
@@ -87,7 +88,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Modelo de Proyecto, middleware de validación y endpoints para crear y listar proyectos
 - [x] CRUD completo de Proyectos (obtener por ID, actualizar y eliminar con validación de MongoId)
 - [x] Modelo de Tareas con estados, relación Proyecto-Tarea y endpoint anidado para crear tareas
-- [ ] CRUD completo de Tareas, middleware de existencia de proyecto y cambio de estado
+- [x] Middleware de existencia de proyecto (`req.project`), optimización de guardado con `Promise.allSettled` y endpoint para listar tareas por proyecto
+- [ ] CRUD completo de Tareas (obtener por ID, actualizar, eliminar) y cambio de estado
 - [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta

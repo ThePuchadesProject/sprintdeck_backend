@@ -1,25 +1,25 @@
 import { Request, Response } from "express";
-import Project from "../models/Project";
 import Task from "../models/Task";
 
 export class TaskController {
   static createTask = async (req: Request, res: Response) => {
-    const { projectId } = req.params;
-    const project = await Project.findById(projectId);
-    if (!project) {
-      const error = new Error("Project not found");
-      return res.status(404).json({ error: error.message });
-    }
-
     try {
       const task = new Task(req.body);
-      task.project = project._id;
-      project.tasks.push(task._id);
-      await task.save();
-      await project.save();
-      res.send("Task created successfully");
+      task.project = req.project._id;
+      req.project.tasks.push(task._id);
+      await Promise.allSettled([task.save(), req.project.save()]);
+      res.send("Task Created Successfully");
     } catch (error) {
-      console.log(error);
+      res.status(500).json({ error: "There was an error" });
+    }
+  };
+
+  static getProjectTasks = async (req: Request, res: Response) => {
+    try {
+      const tasks = await Task.find({ project: req.project._id });
+      res.json(tasks);
+    } catch (error) {
+      res.status(500).json({ error: "There was an error" });
     }
   };
 }
