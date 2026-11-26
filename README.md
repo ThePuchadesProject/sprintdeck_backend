@@ -29,7 +29,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Initial server setup with Express and TypeScript
 - [x] Database connection to MongoDB Atlas with Mongoose and environment variables
 - [x] Project model, input validation middleware, and endpoints to create and list projects
-- [ ] Complete Project CRUD (get by ID, update, and delete)
+- [x] Complete Project CRUD (get by ID, update, and delete with MongoId validation)
 - [ ] Task model and nested task endpoints
 - [ ] User registration, email confirmation, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
@@ -84,7 +84,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Configuración inicial del servidor con Express y TypeScript
 - [x] Conexión a MongoDB Atlas con Mongoose y variables de entorno
 - [x] Modelo de Proyecto, middleware de validación y endpoints para crear y listar proyectos
-- [ ] CRUD completo de Proyectos (obtener por ID, actualizar y eliminar)
+- [x] CRUD completo de Proyectos (obtener por ID, actualizar y eliminar con validación de MongoId)
 - [ ] Modelo de Tareas y rutas anidadas de tareas
 - [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios

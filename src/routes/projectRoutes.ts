@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { body } from "express-validator";
+import { body, param } from "express-validator";
 import { ProjectController } from "../controllers/ProjectController";
 import { handleInputErrors } from "../middleware/validation";
 
@@ -7,8 +7,11 @@ const router = Router();
 
 router.post(
   "/",
-  body("projectName").notEmpty().withMessage("The Project Name is Mandatory"),
-  body("clientName").notEmpty().withMessage("Client Name is Required"),
+  body("projectName")
+    .trim()
+    .notEmpty()
+    .withMessage("The Project Name is Mandatory"),
+  body("clientName").trim().notEmpty().withMessage("Client Name is Required"),
   body("description")
     .notEmpty()
     .withMessage("The project description is mandatory."),
@@ -17,5 +20,34 @@ router.post(
 );
 
 router.get("/", ProjectController.getAllProjects);
+
+router.get(
+  "/:id",
+  param("id").isMongoId().withMessage("Invalid ID"),
+  handleInputErrors,
+  ProjectController.getProjectById,
+);
+
+router.put(
+  "/:id",
+  param("id").isMongoId().withMessage("Invalid ID"),
+  body("projectName")
+    .trim()
+    .notEmpty()
+    .withMessage("The Project Name is Mandatory"),
+  body("clientName").trim().notEmpty().withMessage("Client Name is Required"),
+  body("description")
+    .notEmpty()
+    .withMessage("The project description is mandatory."),
+  handleInputErrors,
+  ProjectController.updateProject,
+);
+
+router.delete(
+  "/:id",
+  param("id").isMongoId().withMessage("Invalid ID"),
+  handleInputErrors,
+  ProjectController.deleteProject,
+);
 
 export default router;
