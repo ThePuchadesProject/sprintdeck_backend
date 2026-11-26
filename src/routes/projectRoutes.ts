@@ -3,7 +3,8 @@ import { body, param } from "express-validator";
 import { ProjectController } from "../controllers/ProjectController";
 import { handleInputErrors } from "../middleware/validation";
 import { TaskController } from "../controllers/TaskController";
-import { validateProjectExists } from "../middleware/project";
+import { projectExists } from "../middleware/project";
+import { taskBelongsToProject, taskExists } from "../middleware/task";
 
 const router = Router();
 
@@ -53,9 +54,12 @@ router.delete(
 );
 
 /** Routes for tasks */
+router.param("projectId", projectExists);
+router.param("taskId", taskExists);
+router.param("taskId", taskBelongsToProject);
+
 router.post(
   "/:projectId/tasks",
-  validateProjectExists,
   body("name").trim().notEmpty().withMessage("The Task Name is Mandatory"),
   body("description")
     .notEmpty()
@@ -64,9 +68,38 @@ router.post(
   TaskController.createTask,
 );
 
+router.get("/:projectId/tasks", TaskController.getProjectTasks);
+
 router.get(
-  "/:projectId/tasks",
-  validateProjectExists,
-  TaskController.getProjectTasks,
+  "/:projectId/tasks/:taskId",
+  param("taskId").isMongoId().withMessage("Invalid ID"),
+  handleInputErrors,
+  TaskController.getTaskById,
+);
+
+router.put(
+  "/:projectId/tasks/:taskId",
+  param("taskId").isMongoId().withMessage("Invalid ID"),
+  body("name").trim().notEmpty().withMessage("The Task Name is Mandatory"),
+  body("description")
+    .notEmpty()
+    .withMessage("The task description is mandatory."),
+  handleInputErrors,
+  TaskController.updateTask,
+);
+
+router.delete(
+  "/:projectId/tasks/:taskId",
+  param("taskId").isMongoId().withMessage("Invalid ID"),
+  handleInputErrors,
+  TaskController.deleteTask,
+);
+
+router.post(
+  "/:projectId/tasks/:taskId/status",
+  param("taskId").isMongoId().withMessage("Invalid ID"),
+  body("status").trim().notEmpty().withMessage("Status is mandatory"),
+  handleInputErrors,
+  TaskController.updateStatus,
 );
 export default router;
