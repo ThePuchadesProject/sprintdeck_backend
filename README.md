@@ -20,6 +20,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - **TypeScript** — Static typing for safer development
 - **MongoDB Atlas** & **Mongoose** — Cloud NoSQL database and ODM data modeling
 - **Express Validator** — Request body and parameter validation middleware
+- **CORS** — Cross-Origin Resource Sharing whitelist configuration
 - **Dotenv** — Environment variable management
 - **tsx** & **Nodemon** — Development server with automatic reload
 - **Colors** — Readable console messages during development
@@ -33,7 +34,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Task model with statuses, Project-Task relationship, and nested task creation endpoint
 - [x] Project existence middleware (`req.project`), `Promise.allSettled` save optimization, and endpoint to list project tasks
 - [x] Complete Task CRUD (get by ID, update, delete), task status updates, `router.param` middlewares (`taskExists`, `taskBelongsToProject`), and relation population
-- [ ] CORS configuration for frontend integration
+- [x] CORS configuration with `FRONTEND_URL` whitelist for frontend integration
 - [ ] User registration, email confirmation, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
@@ -78,6 +79,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - **TypeScript** — Tipado estático durante el desarrollo
 - **MongoDB Atlas** y **Mongoose** — Base de datos NoSQL en la nube y modelado de datos ODM
 - **Express Validator** — Middleware de validación de datos de entrada
+- **CORS** — Configuración de lista blanca de orígenes permitidos
 - **Dotenv** — Gestión de variables de entorno
 - **tsx** y **Nodemon** — Recarga automática del servidor en desarrollo
 - **Colors** — Mensajes legibles en consola
@@ -91,7 +93,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Modelo de Tareas con estados, relación Proyecto-Tarea y endpoint anidado para crear tareas
 - [x] Middleware de existencia de proyecto (`req.project`), optimización de guardado con `Promise.allSettled` y endpoint para listar tareas por proyecto
 - [x] CRUD completo de Tareas (obtener por ID, actualizar, eliminar), cambio de estado, middlewares con `router.param` (`taskExists`, `taskBelongsToProject`) y población de relaciones (`populate`)
-- [ ] Configuración de CORS para la integración con el frontend
+- [x] Configuración de CORS con lista blanca (`FRONTEND_URL`) para la integración con el frontend
 - [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
