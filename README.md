@@ -36,6 +36,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Project existence middleware (`req.project`), `Promise.allSettled` save optimization, and endpoint to list project tasks
 - [x] Complete Task CRUD (get by ID, update, delete), task status updates, `router.param` middlewares (`taskExists`, `taskBelongsToProject`), and relation population
 - [x] CORS configuration with `FRONTEND_URL` whitelist and HTTP request logging with Morgan
+- [x] Initial User model, `/api/auth` router setup, and `dev:api` CORS mode for API clients
 - [ ] User registration, email confirmation, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
@@ -96,6 +97,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Middleware de existencia de proyecto (`req.project`), optimización de guardado con `Promise.allSettled` y endpoint para listar tareas por proyecto
 - [x] CRUD completo de Tareas (obtener por ID, actualizar, eliminar), cambio de estado, middlewares con `router.param` (`taskExists`, `taskBelongsToProject`) y población de relaciones (`populate`)
 - [x] Configuración de CORS con lista blanca (`FRONTEND_URL`) y registro de peticiones HTTP con Morgan
+- [x] Modelo inicial de Usuario, configuración de rutas `/api/auth` y modo `dev:api` en CORS para clientes REST
 - [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
