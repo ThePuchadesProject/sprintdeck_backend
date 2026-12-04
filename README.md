@@ -20,6 +20,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - **TypeScript** — Static typing for safer development
 - **MongoDB Atlas** & **Mongoose** — Cloud NoSQL database and ODM data modeling
 - **Express Validator** — Request body and parameter validation middleware
+- **bcrypt** — Password hashing for secure user authentication
 - **CORS** — Cross-Origin Resource Sharing whitelist configuration
 - **Morgan** — HTTP request logger middleware for development
 - **Dotenv** — Environment variable management
@@ -37,7 +38,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Complete Task CRUD (get by ID, update, delete), task status updates, `router.param` middlewares (`taskExists`, `taskBelongsToProject`), and relation population
 - [x] CORS configuration with `FRONTEND_URL` whitelist and HTTP request logging with Morgan
 - [x] Initial User model, `/api/auth` router setup, and `dev:api` CORS mode for API clients
-- [ ] User registration, email confirmation, password recovery, and JWT authentication
+- [x] User registration endpoint (`POST /api/auth/create-account`) with input validation, duplicate check, and `bcrypt` password hashing
+- [ ] Email confirmation with 6-digit token, password recovery, and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
 
@@ -81,6 +83,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - **TypeScript** — Tipado estático durante el desarrollo
 - **MongoDB Atlas** y **Mongoose** — Base de datos NoSQL en la nube y modelado de datos ODM
 - **Express Validator** — Middleware de validación de datos de entrada
+- **bcrypt** — Cifrado (hashing) de contraseñas para cuentas de usuario
 - **CORS** — Configuración de lista blanca de orígenes permitidos
 - **Morgan** — Registro por consola de peticiones HTTP en desarrollo
 - **Dotenv** — Gestión de variables de entorno
@@ -98,7 +101,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] CRUD completo de Tareas (obtener por ID, actualizar, eliminar), cambio de estado, middlewares con `router.param` (`taskExists`, `taskBelongsToProject`) y población de relaciones (`populate`)
 - [x] Configuración de CORS con lista blanca (`FRONTEND_URL`) y registro de peticiones HTTP con Morgan
 - [x] Modelo inicial de Usuario, configuración de rutas `/api/auth` y modo `dev:api` en CORS para clientes REST
-- [ ] Registro de usuarios, confirmación por email, recuperación de contraseña y autenticación con JWT
+- [x] Endpoint de registro (`POST /api/auth/create-account`) con validación de campos, control de duplicados y hash de contraseña con `bcrypt`
+- [ ] Confirmación por email con token de 6 dígitos, recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
