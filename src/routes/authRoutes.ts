@@ -26,9 +26,17 @@ router.post(
 
 router.post(
   "/confirm-account",
-  body("token").notEmpty().withMessage("The Token cannot be left empty"),
+  body("token").notEmpty().withMessage("The token cannot be left empty"),
   handleInputErrors,
   AuthController.confirmAccount,
+);
+
+router.post(
+  "/login",
+  body("email").isEmail().withMessage("Invalid email"),
+  body("password").notEmpty().withMessage("The password cannot be left empty"),
+  handleInputErrors,
+  AuthController.login,
 );
 
 export default router;
