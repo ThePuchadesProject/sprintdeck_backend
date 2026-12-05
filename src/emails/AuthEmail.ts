@@ -22,4 +22,21 @@ export class AuthEmail {
 
     console.log("Message sent", info.messageId);
   };
+
+  static sendPasswordResetToken = async (user: IEmail) => {
+    const info = await transporter.sendMail({
+      from: "SprintDeck <admin@sprintdeck.com>",
+      to: user.email,
+      subject: "SprintDeck - Reset your password",
+      text: "SprintDeck - Reset your password",
+      html: `<p>Hello ${user.name}, you have requested to reset your password.</p>
+      <p>Visit the following link:</p>
+      <a href="${process.env.FRONTEND_URL}/auth/new-password">Reset Password</a>
+      <p>And enter the code: <b>${user.token}</b></p>
+      <p>This token expires in 10 minutes</p>
+      `,
+    });
+
+    console.log("Message sent", info.messageId);
+  };
 }

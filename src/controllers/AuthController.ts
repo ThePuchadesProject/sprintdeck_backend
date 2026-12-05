@@ -137,4 +137,34 @@ export class AuthController {
       res.status(500).json({ error: "There was an error" });
     }
   };
+
+  static forgotPassword = async (req: Request, res: Response) => {
+    try {
+      const { email } = req.body;
+
+      // User exists
+      const user = await User.findOne({ email });
+      if (!user) {
+        const error = new Error("The user is not registered");
+        return res.status(409).json({ error: error.message });
+      }
+
+      // Generate token
+      const token = new Token();
+      token.token = generateToken();
+      token.user = user._id;
+      await token.save();
+
+      // send email
+      AuthEmail.sendPasswordResetToken({
+        email: user.email,
+        name: user.name,
+        token: token.token,
+      });
+
+      res.send("Check your email for instructions");
+    } catch (error) {
+      res.status(500).json({ error: "There was an error" });
+    }
+  };
 }
