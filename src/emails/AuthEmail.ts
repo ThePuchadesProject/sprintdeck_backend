@@ -14,7 +14,7 @@ export class AuthEmail {
       text: "SprintDeck - Confirm your account",
       html: `<p>Hello ${user.name}, you have created your account on SprintDeck. Everything is almost ready; you just need to confirm your account.</p>
       <p>Visit the following link:</p>
-      <a href="">Confirm account</a>
+      <a href="${process.env.FRONTEND_URL}/auth/confirm-account">Confirm account</a>
       <p>And enter the code: <b>${user.token}</b></p>
       <p>This token expires in 10 minutes</p>
       `,

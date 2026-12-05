@@ -42,7 +42,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] User registration endpoint (`POST /api/auth/create-account`) with input validation, duplicate check, and `bcrypt` password hashing
 - [x] Email confirmation with 6-digit expiring token (`Token` model, `AuthEmail` with Nodemailer, and `POST /api/auth/confirm-account`)
 - [x] Login endpoint (`POST /api/auth/login`) with `bcrypt` password verification and confirmation email resend for unconfirmed accounts
-- [ ] Confirmation code resend, password recovery, and JWT authentication
+- [x] Confirmation code resend endpoint (`POST /api/auth/request-code`) and confirmation email link using `FRONTEND_URL`
+- [ ] Password recovery and JWT authentication
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
 
@@ -108,7 +109,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Endpoint de registro (`POST /api/auth/create-account`) con validación de campos, control de duplicados y hash de contraseña con `bcrypt`
 - [x] Confirmación de cuenta por email con token de 6 dígitos y expiración (`Token`, `AuthEmail` con Nodemailer y `POST /api/auth/confirm-account`)
 - [x] Endpoint de inicio de sesión (`POST /api/auth/login`) con verificación de contraseña (`bcrypt`) y reenvío de confirmación si la cuenta no está verificada
-- [ ] Reenvío de código de confirmación, recuperación de contraseña y autenticación con JWT
+- [x] Endpoint para reenviar código de confirmación (`POST /api/auth/request-code`) y enlace de confirmación con `FRONTEND_URL`
+- [ ] Recuperación de contraseña y autenticación con JWT
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
