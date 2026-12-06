@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer";
 import { transporter } from "../config/nodemailer";
 
 interface IEmail {
@@ -21,6 +22,8 @@ export class AuthEmail {
     });
 
     console.log("Message sent", info.messageId);
+    const previewUrl = nodemailer.getTestMessageUrl(info);
+    if (previewUrl) console.log("Preview URL:", previewUrl);
   };
 
   static sendPasswordResetToken = async (user: IEmail) => {
@@ -38,5 +41,7 @@ export class AuthEmail {
     });
 
     console.log("Message sent", info.messageId);
+    const previewUrl = nodemailer.getTestMessageUrl(info);
+    if (previewUrl) console.log("Preview URL:", previewUrl);
   };
 }
