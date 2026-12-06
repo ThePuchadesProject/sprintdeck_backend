@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { AuthController } from "../controllers/AuthController";
-import { body } from "express-validator";
+import { body, param } from "express-validator";
 import { handleInputErrors } from "../middleware/validation";
 
 const router = Router();
@@ -51,6 +51,31 @@ router.post(
   body("email").isEmail().withMessage("Invalid email"),
   handleInputErrors,
   AuthController.forgotPassword,
+);
+
+router.post(
+  "/validate-token",
+  body("token").notEmpty().withMessage("The token cannot be left empty"),
+  handleInputErrors,
+  AuthController.validateToken,
+);
+
+router.post(
+  "/update-password/:token",
+  param("token").isNumeric().withMessage("Invalid token"),
+  body("password")
+    .isLength({ min: 8 })
+    .withMessage(
+      "The password is too short; it must be at least 8 characters long",
+    ),
+  body("password_confirmation").custom((value, { req }) => {
+    if (value !== req.body.password) {
+      throw new Error("The passwords do not match");
+    }
+    return true;
+  }),
+  handleInputErrors,
+  AuthController.updatePasswordwithToken,
 );
 
 export default router;

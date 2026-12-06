@@ -44,7 +44,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Login endpoint (`POST /api/auth/login`) with `bcrypt` password verification and confirmation email resend for unconfirmed accounts
 - [x] Confirmation code resend endpoint (`POST /api/auth/request-code`) and confirmation email link using `FRONTEND_URL`
 - [x] Password recovery request endpoint (`POST /api/auth/forgot-password`) and reset email (`AuthEmail.sendPasswordResetToken`)
-- [ ] Password reset token validation, password update, and JWT authentication
+- [x] Password reset token validation (`POST /api/auth/validate-token`), password update (`POST /api/auth/update-password/:token`), and `Token` `expiresAt` TTL field
+- [ ] JWT authentication, auth middleware, and route protection by user
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
 
@@ -112,7 +113,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Endpoint de inicio de sesión (`POST /api/auth/login`) con verificación de contraseña (`bcrypt`) y reenvío de confirmación si la cuenta no está verificada
 - [x] Endpoint para reenviar código de confirmación (`POST /api/auth/request-code`) y enlace de confirmación con `FRONTEND_URL`
 - [x] Endpoint de solicitud de recuperación de contraseña (`POST /api/auth/forgot-password`) y email de restablecimiento (`AuthEmail.sendPasswordResetToken`)
-- [ ] Validación de token de recuperación, cambio de contraseña y autenticación con JWT
+- [x] Validación de token (`POST /api/auth/validate-token`), cambio de contraseña (`POST /api/auth/update-password/:token`) y campo TTL `expiresAt` en `Token`
+- [ ] Autenticación con JWT, middleware de sesión y protección de rutas por usuario
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
