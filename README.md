@@ -21,6 +21,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - **MongoDB Atlas** & **Mongoose** — Cloud NoSQL database and ODM data modeling
 - **Express Validator** — Request body and parameter validation middleware
 - **bcrypt** — Password hashing for secure user authentication
+- **JSON Web Tokens (`jsonwebtoken`)** — Stateless authentication tokens and route protection
 - **Nodemailer** — Transactional email delivery for account confirmation
 - **CORS** — Cross-Origin Resource Sharing whitelist configuration
 - **Morgan** — HTTP request logger middleware for development
@@ -45,7 +46,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Confirmation code resend endpoint (`POST /api/auth/request-code`) and confirmation email link using `FRONTEND_URL`
 - [x] Password recovery request endpoint (`POST /api/auth/forgot-password`) and reset email (`AuthEmail.sendPasswordResetToken`)
 - [x] Password reset token validation (`POST /api/auth/validate-token`), password update (`POST /api/auth/update-password/:token`), and `Token` `expiresAt` TTL field
-- [ ] JWT authentication, auth middleware, and route protection by user
+- [x] JWT generation on login (`generateJWT`) and `authenticate` middleware (`req.user`)
+- [ ] Project ownership (`manager`) and full route protection by user
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
 
@@ -90,6 +92,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - **MongoDB Atlas** y **Mongoose** — Base de datos NoSQL en la nube y modelado de datos ODM
 - **Express Validator** — Middleware de validación de datos de entrada
 - **bcrypt** — Cifrado (hashing) de contraseñas para cuentas de usuario
+- **JSON Web Tokens (`jsonwebtoken`)** — Tokens de autenticación y protección de rutas
 - **Nodemailer** — Envío de emails transaccionales para confirmación de cuentas
 - **CORS** — Configuración de lista blanca de orígenes permitidos
 - **Morgan** — Registro por consola de peticiones HTTP en desarrollo
@@ -114,7 +117,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Endpoint para reenviar código de confirmación (`POST /api/auth/request-code`) y enlace de confirmación con `FRONTEND_URL`
 - [x] Endpoint de solicitud de recuperación de contraseña (`POST /api/auth/forgot-password`) y email de restablecimiento (`AuthEmail.sendPasswordResetToken`)
 - [x] Validación de token (`POST /api/auth/validate-token`), cambio de contraseña (`POST /api/auth/update-password/:token`) y campo TTL `expiresAt` en `Token`
-- [ ] Autenticación con JWT, middleware de sesión y protección de rutas por usuario
+- [x] Generación de JWT en login (`generateJWT`) y middleware `authenticate` (`req.user`)
+- [ ] Propiedad de proyectos (`manager`) y protección completa de rutas por usuario
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
