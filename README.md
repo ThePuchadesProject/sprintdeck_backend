@@ -47,7 +47,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Password recovery request endpoint (`POST /api/auth/forgot-password`) and reset email (`AuthEmail.sendPasswordResetToken`)
 - [x] Password reset token validation (`POST /api/auth/validate-token`), password update (`POST /api/auth/update-password/:token`), and `Token` `expiresAt` TTL field
 - [x] JWT generation on login (`generateJWT`) and `authenticate` middleware (`req.user`)
-- [ ] Project ownership (`manager`) and full route protection by user
+- [x] Project ownership (`manager`), `GET /api/auth/user` endpoint, and full project route protection with `authenticate`
 - [ ] Team collaboration, user roles, task notes, and status history
 - [ ] User profile and account settings endpoints
 
@@ -118,7 +118,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Endpoint de solicitud de recuperación de contraseña (`POST /api/auth/forgot-password`) y email de restablecimiento (`AuthEmail.sendPasswordResetToken`)
 - [x] Validación de token (`POST /api/auth/validate-token`), cambio de contraseña (`POST /api/auth/update-password/:token`) y campo TTL `expiresAt` en `Token`
 - [x] Generación de JWT en login (`generateJWT`) y middleware `authenticate` (`req.user`)
-- [ ] Propiedad de proyectos (`manager`) y protección completa de rutas por usuario
+- [x] Propiedad de proyectos (`manager`), endpoint `GET /api/auth/user` y protección completa de rutas con `authenticate`
 - [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 

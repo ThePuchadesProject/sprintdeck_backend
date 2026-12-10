@@ -8,10 +8,10 @@ import { taskBelongsToProject, taskExists } from "../middleware/task";
 import { authenticate } from "../middleware/auth";
 
 const router = Router();
+router.use(authenticate);
 
 router.post(
   "/",
-  authenticate,
   body("projectName")
     .trim()
     .notEmpty()

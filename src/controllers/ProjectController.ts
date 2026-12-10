@@ -5,7 +5,8 @@ export class ProjectController {
   static createProject = async (req: Request, res: Response) => {
     const project = new Project(req.body);
 
-    console.log(req.user);
+    // Assign a manager
+    project.manager = req.user._id;
     try {
       await project.save();
       res.send("Project Created Successfully");
@@ -16,7 +17,9 @@ export class ProjectController {
 
   static getAllProjects = async (req: Request, res: Response) => {
     try {
-      const projects = await Project.find({});
+      const projects = await Project.find({
+        $or: [{ manager: { $in: req.user._id } }],
+      });
       res.json(projects);
     } catch (error) {
       res.status(500).json({ error: "There was an error" });
@@ -33,6 +36,12 @@ export class ProjectController {
         const error = new Error("Project not found");
         return res.status(404).json({ error: error.message });
       }
+
+      if (project.manager.toString() !== req.user._id.toString()) {
+        const error = new Error("Invalid action");
+        return res.status(404).json({ error: error.message });
+      }
+
       res.json(project);
     } catch (error) {
       res.status(500).json({ error: "There was an error" });
@@ -47,6 +56,11 @@ export class ProjectController {
 
       if (!project) {
         const error = new Error("Project not found");
+        return res.status(404).json({ error: error.message });
+      }
+
+      if (project.manager.toString() !== req.user._id.toString()) {
+        const error = new Error("Only the Manager can update a Project");
         return res.status(404).json({ error: error.message });
       }
 
@@ -71,6 +85,12 @@ export class ProjectController {
         const error = new Error("Project not found");
         return res.status(404).json({ error: error.message });
       }
+
+      if (project.manager.toString() !== req.user._id.toString()) {
+        const error = new Error("Only the Manager can delete a Project");
+        return res.status(404).json({ error: error.message });
+      }
+
       await project.deleteOne();
       res.send("Deleted Project");
     } catch (error) {
