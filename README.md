@@ -48,7 +48,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Password reset token validation (`POST /api/auth/validate-token`), password update (`POST /api/auth/update-password/:token`), and `Token` `expiresAt` TTL field
 - [x] JWT generation on login (`generateJWT`) and `authenticate` middleware (`req.user`)
 - [x] Project ownership (`manager`), `GET /api/auth/user` endpoint, and full project route protection with `authenticate`
-- [ ] Team collaboration, user roles, task notes, and status history
+- [x] Project `team` field and team collaboration endpoints (`TeamMemberController`: find by email, list, add, and remove members)
+- [ ] Role-based authorization (`Manager` vs `Collaborator`), task status history, and task notes
 - [ ] User profile and account settings endpoints
 
 ### Local Installation
@@ -119,7 +120,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Validación de token (`POST /api/auth/validate-token`), cambio de contraseña (`POST /api/auth/update-password/:token`) y campo TTL `expiresAt` en `Token`
 - [x] Generación de JWT en login (`generateJWT`) y middleware `authenticate` (`req.user`)
 - [x] Propiedad de proyectos (`manager`), endpoint `GET /api/auth/user` y protección completa de rutas con `authenticate`
-- [ ] Equipos de trabajo, roles de usuario, notas en tareas e historial de cambios
+- [x] Campo `team` en `Project` y endpoints de equipo (`TeamMemberController`: buscar por email, listar, añadir y eliminar miembros)
+- [ ] Autorización por roles (`Manager` vs `Colaborador`), historial de cambios en tareas y notas
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
 ### Instalación local
