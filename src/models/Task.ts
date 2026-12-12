@@ -15,6 +15,7 @@ export interface ITask extends Document {
   description: string;
   project: Types.ObjectId;
   status: TaskStatus;
+  updatedBy: { user: Types.ObjectId; status: TaskStatus }[];
 }
 
 const TaskSchema = new Schema<ITask>(
@@ -27,6 +28,20 @@ const TaskSchema = new Schema<ITask>(
       enum: Object.values(taskStatus),
       default: taskStatus.PENDING,
     },
+    updatedBy: [
+      {
+        user: {
+          type: Types.ObjectId,
+          ref: "User",
+          default: null,
+        },
+        status: {
+          type: String,
+          enum: Object.values(taskStatus),
+          default: taskStatus.PENDING,
+        },
+      },
+    ],
   },
   { timestamps: true },
 );
