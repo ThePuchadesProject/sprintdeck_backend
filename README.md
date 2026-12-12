@@ -49,7 +49,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] JWT generation on login (`generateJWT`) and `authenticate` middleware (`req.user`)
 - [x] Project ownership (`manager`), `GET /api/auth/user` endpoint, and full project route protection with `authenticate`
 - [x] Project `team` field and team collaboration endpoints (`TeamMemberController`: find by email, list, add, and remove members)
-- [ ] Role-based authorization (`Manager` vs `Collaborator`), task status history, and task notes
+- [x] Role-based authorization (`hasAuthorization` middleware for Managers vs Collaborators and team project access)
+- [ ] Task status history and task notes with cascade delete
 - [ ] User profile and account settings endpoints
 
 ### Local Installation
@@ -121,7 +122,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Generación de JWT en login (`generateJWT`) y middleware `authenticate` (`req.user`)
 - [x] Propiedad de proyectos (`manager`), endpoint `GET /api/auth/user` y protección completa de rutas con `authenticate`
 - [x] Campo `team` en `Project` y endpoints de equipo (`TeamMemberController`: buscar por email, listar, añadir y eliminar miembros)
-- [ ] Autorización por roles (`Manager` vs `Colaborador`), historial de cambios en tareas y notas
+- [x] Autorización por roles (middleware `hasAuthorization` para Manager vs Colaborador y acceso de lectura al equipo)
+- [ ] Historial de cambios de estado en tareas y notas con borrado en cascada
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
 ### Instalación local

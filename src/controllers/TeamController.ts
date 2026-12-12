@@ -42,7 +42,7 @@ export class TeamMemberController {
       });
     }
 
-    if (req.project.team.includes(id)) {
+    if (req.project.team.some((team) => team.toString() === id)) {
       const error = new Error(
         "The user is already a member of the project team",
       );
@@ -55,15 +55,15 @@ export class TeamMemberController {
   }
 
   static async removeMemberById(req: Request, res: Response) {
-    const { id } = req.body;
+    const { userId } = req.params;
 
-    if (!req.project.team.includes(id)) {
+    if (!req.project.team.some((team) => team.toString() === userId)) {
       const error = new Error("The user does not exist in the project");
       return res.status(409).json({ error: error.message });
     }
 
     req.project.team = req.project.team.filter(
-      (teamMember) => teamMember.toString() !== id.toString(),
+      (teamMember) => teamMember.toString() !== userId.toString(),
     );
 
     await req.project.save();
