@@ -112,4 +112,12 @@ router.post(
   AuthController.updateCurrentUserPassword,
 );
 
+router.post(
+  "/check-password",
+  authenticate,
+  body("password").notEmpty().withMessage("The password cannot be left empty"),
+  handleInputErrors,
+  AuthController.checkPassword,
+);
+
 export default router;
