@@ -52,7 +52,8 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Role-based authorization (`hasAuthorization` middleware for Managers vs Collaborators and team project access)
 - [x] Task status change history (`updatedBy` array on `Task` and populated user audit trail)
 - [x] Collaborative task notes (`Note` model, `NoteController`, nested `/notes` routes, and populated notes)
-- [ ] User profile and account settings endpoints
+- [x] User profile update (`PUT /api/auth/profile`) and password change (`POST /api/auth/update-password`) endpoints
+- [ ] Password verification for project deletion and cascade delete middleware
 
 ### Local Installation
 
@@ -126,7 +127,8 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Autorización por roles (middleware `hasAuthorization` para Manager vs Colaborador y acceso de lectura al equipo)
 - [x] Historial de cambios de estado en tareas (`updatedBy` en `Task` con usuario poblado)
 - [x] Notas colaborativas en tareas (modelo `Note`, `NoteController`, rutas anidadas `/notes` y notas pobladas)
-- [ ] Endpoints de perfil de usuario y ajustes de cuenta
+- [x] Endpoints de actualización de perfil (`PUT /api/auth/profile`) y cambio de contraseña (`POST /api/auth/update-password`)
+- [ ] Verificación de contraseña para eliminar proyectos y middleware de borrado en cascada
 
 ### Instalación local
 

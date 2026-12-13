@@ -81,4 +81,35 @@ router.post(
 
 router.get("/user", authenticate, AuthController.user);
 
+/** Profile */
+router.put(
+  "/profile",
+  authenticate,
+  body("name").notEmpty().withMessage("The name cannot be left empty"),
+  body("email").isEmail().withMessage("Invalid email"),
+  handleInputErrors,
+  AuthController.updateProfile,
+);
+
+router.post(
+  "/update-password",
+  authenticate,
+  body("current_password")
+    .notEmpty()
+    .withMessage("The current password cannot be left empty"),
+  body("password")
+    .isLength({ min: 8 })
+    .withMessage(
+      "The password is too short; it must be at least 8 characters long",
+    ),
+  body("password_confirmation").custom((value, { req }) => {
+    if (value !== req.body.password) {
+      throw new Error("The passwords do not match");
+    }
+    return true;
+  }),
+  handleInputErrors,
+  AuthController.updateCurrentUserPassword,
+);
+
 export default router;
