@@ -51,7 +51,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Project `team` field and team collaboration endpoints (`TeamMemberController`: find by email, list, add, and remove members)
 - [x] Role-based authorization (`hasAuthorization` middleware for Managers vs Collaborators and team project access)
 - [x] Task status change history (`updatedBy` array on `Task` and populated user audit trail)
-- [ ] Task notes with cascade delete
+- [x] Collaborative task notes (`Note` model, `NoteController`, nested `/notes` routes, and populated notes)
 - [ ] User profile and account settings endpoints
 
 ### Local Installation
@@ -125,7 +125,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Campo `team` en `Project` y endpoints de equipo (`TeamMemberController`: buscar por email, listar, añadir y eliminar miembros)
 - [x] Autorización por roles (middleware `hasAuthorization` para Manager vs Colaborador y acceso de lectura al equipo)
 - [x] Historial de cambios de estado en tareas (`updatedBy` en `Task` con usuario poblado)
-- [ ] Notas en tareas con borrado en cascada
+- [x] Notas colaborativas en tareas (modelo `Note`, `NoteController`, rutas anidadas `/notes` y notas pobladas)
 - [ ] Endpoints de perfil de usuario y ajustes de cuenta
 
 ### Instalación local
