@@ -55,26 +55,12 @@ export class ProjectController {
   };
 
   static updateProject = async (req: Request, res: Response) => {
-    const { id } = req.params;
-
     try {
-      const project = await Project.findById(id);
+      req.project.clientName = req.body.clientName;
+      req.project.projectName = req.body.projectName;
+      req.project.description = req.body.description;
 
-      if (!project) {
-        const error = new Error("Project not found");
-        return res.status(404).json({ error: error.message });
-      }
-
-      if (project.manager.toString() !== req.user._id.toString()) {
-        const error = new Error("Only the Manager can update a Project");
-        return res.status(404).json({ error: error.message });
-      }
-
-      project.clientName = req.body.clientName;
-      project.projectName = req.body.projectName;
-      project.description = req.body.description;
-
-      await project.save();
+      await req.project.save();
       res.send("Updated Project");
     } catch (error) {
       res.status(500).json({ error: "There was an error" });
@@ -82,22 +68,8 @@ export class ProjectController {
   };
 
   static deleteProject = async (req: Request, res: Response) => {
-    const { id } = req.params;
-
     try {
-      const project = await Project.findById(id);
-
-      if (!project) {
-        const error = new Error("Project not found");
-        return res.status(404).json({ error: error.message });
-      }
-
-      if (project.manager.toString() !== req.user._id.toString()) {
-        const error = new Error("Only the Manager can delete a Project");
-        return res.status(404).json({ error: error.message });
-      }
-
-      await project.deleteOne();
+      await req.project.deleteOne();
       res.send("Deleted Project");
     } catch (error) {
       res.status(500).json({ error: "There was an error" });

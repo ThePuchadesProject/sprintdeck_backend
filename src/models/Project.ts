@@ -1,6 +1,7 @@
 import mongoose, { Schema, Document, PopulatedDoc, Types } from "mongoose";
-import { ITask } from "./Task";
+import Task, { ITask } from "./Task";
 import { IUser } from "./User";
+import Note from "./Note";
 
 export interface IProject extends Document {
   projectName: string;
@@ -22,6 +23,20 @@ const ProjectSchema = new Schema<IProject>(
   },
   { timestamps: true },
 );
+
+// Middleware
+ProjectSchema.pre("deleteOne", { document: true }, async function () {
+  const projectId = this._id;
+  if (!projectId) return;
+
+  const tasks = await Task.find({ project: projectId });
+  const taskIds = tasks.map((task) => task._id);
+
+  await Promise.allSettled([
+    Note.deleteMany({ task: { $in: taskIds } }),
+    Task.deleteMany({ project: projectId }),
+  ]);
+});
 
 const Project = mongoose.model<IProject>("Project", ProjectSchema);
 export default Project;

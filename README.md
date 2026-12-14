@@ -54,7 +54,7 @@ This repository contains the **REST API (backend)** of the application. It handl
 - [x] Collaborative task notes (`Note` model, `NoteController`, nested `/notes` routes, and populated notes)
 - [x] User profile update (`PUT /api/auth/profile`) and password change (`POST /api/auth/update-password`) endpoints
 - [x] Password verification endpoint (`POST /api/auth/check-password`) for critical actions
-- [ ] Cascade delete middleware for projects, tasks, and notes
+- [x] Cascade delete Mongoose middleware for projects, tasks, and notes, and `projectId` route refactoring with `hasAuthorization`
 
 ### Local Installation
 
@@ -130,7 +130,7 @@ Este repositorio contiene la **API REST (backend)** de la aplicación. Se encarg
 - [x] Notas colaborativas en tareas (modelo `Note`, `NoteController`, rutas anidadas `/notes` y notas pobladas)
 - [x] Endpoints de actualización de perfil (`PUT /api/auth/profile`) y cambio de contraseña (`POST /api/auth/update-password`)
 - [x] Endpoint de verificación de contraseña (`POST /api/auth/check-password`) para acciones críticas
-- [ ] Middleware de borrado en cascada para proyectos, tareas y notas
+- [x] Middleware de borrado en cascada en Mongoose para proyectos, tareas y notas, y refactorización de rutas `projectId` con `hasAuthorization`
 
 ### Instalación local
 

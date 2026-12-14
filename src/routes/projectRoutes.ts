@@ -39,9 +39,12 @@ router.get(
   ProjectController.getProjectById,
 );
 
+/** Routes for projects */
+router.param("projectId", projectExists);
+
 router.put(
-  "/:id",
-  param("id").isMongoId().withMessage("Invalid ID"),
+  "/:projectId",
+  param("projectId").isMongoId().withMessage("Invalid ID"),
   body("projectName")
     .trim()
     .notEmpty()
@@ -51,18 +54,19 @@ router.put(
     .notEmpty()
     .withMessage("The project description is mandatory."),
   handleInputErrors,
+  hasAuthorization,
   ProjectController.updateProject,
 );
 
 router.delete(
-  "/:id",
-  param("id").isMongoId().withMessage("Invalid ID"),
+  "/:projectId",
+  param("projectId").isMongoId().withMessage("Invalid ID"),
   handleInputErrors,
+  hasAuthorization,
   ProjectController.deleteProject,
 );
 
 /** Routes for tasks */
-router.param("projectId", projectExists);
 router.param("taskId", taskExists);
 router.param("taskId", taskBelongsToProject);
 
